@@ -1,0 +1,31 @@
+﻿Table 1: ESP32 Pinout Table,,,
+FUNCTION,COMPONENT,PIN,ESP 32 PIN
+LCD ,LCD (I2C),SDA,GPIO21
+,,SCL,GPIO22
+,,VCC,VIN (5V)
+,,GND,GND
+UART,Serial Monitor,TX / RX,GPIO1(TX0)/ GPIO3(RX0)
+Input 1,DHT22,SDA,GPIO4
+,,VCC,3V3
+,,GND,GND
+Input 2,PIR Motion Sensor,OUT,GPIO27
+,,VCC,VIN(5V)
+,,GND,GND
+Input 3,LDR Module,A0,GPIO34
+,,VCC,3V3
+,,GND,GND
+Input 4,HC-SR04 Ultrasonic Sensor,TRIG,GPIO13
+,,ECHO,GPIO14
+,,VCC,3V3
+,,GND,GND
+Input 5,Pushbutton,Pin 1,GPIO26
+,,Pin 2,GND
+Output 1,LED,Anode,GPIO25
+,,Cathode,GND
+Output 2,Relay Module,IN,GPIO32
+,,VCC,VIN(5V)
+,,GND,GND
+Output 3,Servo Motor,PWM,GPIO18
+,,VCC,VIN(5V)
+,,GND,GND
+Output 4,Buzzer,Positive,GPIO19

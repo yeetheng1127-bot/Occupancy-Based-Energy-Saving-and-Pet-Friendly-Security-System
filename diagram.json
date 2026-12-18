@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": 52.84, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -9.3,
+      "left": 282.6,
+      "attrs": { "temperature": "24.6", "humidity": "40" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 155.88,
+      "left": -168.3,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 284.6,
+      "left": -144,
+      "attrs": { "color": "grey", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 102,
+      "left": -188.2,
+      "attrs": { "color": "yellow" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 221, "left": 288, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 286, "left": 307.2, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 141.3,
+      "left": 369.3,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd2",
+      "top": -233.6,
+      "left": 274.4,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr2",
+      "top": 41.6,
+      "left": -248.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 138.35,
+      "left": -124.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -156.7,
+      "left": -209.3,
+      "rotate": 270,
+      "attrs": { "distance": "250" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd2:SDA", "esp:21", "blue", [ "h-86.4", "v278.6" ] ],
+    [ "lcd2:SCL", "esp:22", "gold", [ "h-76.8", "v9.9" ] ],
+    [ "lcd2:GND", "esp:GND.2", "black", [ "h-96", "v105.6" ] ],
+    [ "lcd2:VCC", "esp:5V", "red", [ "h-297.6", "v364.9", "h0", "v48" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.3", "black", [ "v38.4", "h-163.2", "v-38.4" ] ],
+    [ "ldr2:AO", "esp:34", "green", [ "h124.8", "v-10.3" ] ],
+    [ "ldr2:VCC", "esp:3V3", "red", [ "h124.8", "v-19.2" ] ],
+    [ "ldr2:GND", "esp:GND.1", "black", [ "h115.2", "v95.6" ] ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      [ "v9.6", "h-67.2", "v-124.8", "h-220.8", "v76.8", "h38.4", "v-19.2" ]
+    ],
+    [ "pir1:OUT", "esp:27", "green", [ "h96", "v-38.26" ] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "h57.6", "v19.2" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "h48", "v-47.74", "h67.2", "v48" ] ],
+    [ "btn1:1.r", "esp:26", "green", [ "v0", "h86.6", "v-144" ] ],
+    [ "esp:GND.1", "btn1:2.r", "black", [ "h-19.05", "v124.8" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:25", "green", [ "v0" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h-19.05", "v96", "h-268.8", "v-134.4" ] ],
+    [ "relay1:IN", "esp:32", "green", [ "h-297.6", "v-153.8" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h0" ] ],
+    [ "relay1:GND", "esp:GND.3", "black", [ "h-124.8", "v-115.6" ] ],
+    [ "servo1:PWM", "esp:18", "green", [ "h-115.2", "v-9.4" ] ],
+    [ "servo1:GND", "esp:GND.3", "black", [ "h-144", "v-86.4" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h0" ] ],
+    [ "esp:GND.3", "bz1:1", "black", [ "h9.6", "v67.2" ] ],
+    [ "bz1:2", "esp:19", "green", [ "h-163.2", "v-67.6" ] ],
+    [ "ultrasonic1:VCC", "esp:3V3", "red", [ "h48", "v153.6", "h76.8", "v-9.6" ] ],
+    [ "ultrasonic1:TRIG", "esp:13", "green", [ "h38.4", "v288.4" ] ],
+    [ "ultrasonic1:ECHO", "esp:14", "green", [ "h28.8", "v164", "h0", "v105.6" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "h19.2", "v202.8", "h0", "v96" ] ]
+  ],
+  "dependencies": {}
+}
